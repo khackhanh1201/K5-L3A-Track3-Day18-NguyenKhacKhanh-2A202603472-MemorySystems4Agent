@@ -2,10 +2,10 @@
 
 ## Thông tin và cách tái hiện
 
-- Họ và tên: Nguyen Khac Khanh
+- Họ và tên: Nguyễn Khắc Khánh
 - MSSV: 2A202603472
-- Link repo và commit code đã chạy: [điền link repo] — commit `[điền hash sau khi commit]` (base của đề: `fab9df1`)
-- Môi trường: Windows 11, Python 3.12.3, venv chỉ cài `lab/config/requirements.txt` (pytest 8.4.2, python-dotenv 1.0.1, tabulate 0.9.0). Không dùng API key / mạng.
+- Link repo và commit code đã chạy: https://github.com/khackhanh1201/K5-L3A-Track3-Day18-NguyenKhacKhanh-2A202603472-MemorySystems4Agent — commit `ecc4be1` (base của đề: `fab9df1`); mọi log trong `lab/results/` sinh từ code của commit này
+- Môi trường: Windows 11, Python 3.12.3, venv chỉ cài `lab/config/requirements.txt` (pytest 8.4.2, python-dotenv 1.0.1, tabulate 0.9.0). Core không dùng API key / mạng; riêng B3 dùng venv `.venv/live` và key Gemini trong `.env` (không commit).
 
 ```powershell
 python -m venv .venv
