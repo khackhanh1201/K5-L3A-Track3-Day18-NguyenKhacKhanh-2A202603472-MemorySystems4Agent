@@ -1,0 +1,25 @@
+# Day18 Track3 — Bonus B1/B2 (offline, deterministic)
+confidence: explicit=0.9, liked=0.8, weak=0.75, hedge ×0.5; threshold mặc định 0.7; nhắc lại gộp noisy-OR 1-(1-c)^n
+
+## B1 — Confidence threshold (kịch bản ngoài dataset, 7 checkpoint ở thread mới)
+
+| Threshold | Checkpoint đúng | Câu rào đón ghi ngay vào User.md | Update thật được ghi | Chi tiết |
+|---:|---:|---:|---:|---|
+| 0.0 | 3/7 | 3 | có | 1✓ 2✗ 3✗ 4✗ 5✗ 6✓ 7✓ |
+| 0.7 | 7/7 | 0 | có | 1✓ 2✓ 3✓ 4✓ 5✓ 6✓ 7✓ |
+
+Không hồi quy trên dataset (cùng giao thức CP4, Advanced):
+
+| Threshold | Standard recall | Stress recall | Standard memory (bytes) | Stress memory (bytes) |
+|---:|---:|---:|---:|---:|
+| 0.0 | 1.000 | 1.000 | 337 | 245 |
+| 0.7 | 1.000 | 1.000 | 337 | 245 |
+
+## B2 — Memory decay (Standard, Advanced; đồng hồ = số lượt user, cửa sổ = TTL × min(số lần nhắc, 3))
+
+| TTL (lượt) | Recall | Prompt tokens processed | Memory growth (bytes) | Field bị decay cuối suite |
+|---|---:|---:|---:|---|
+| tắt | 1.000 | 20145 | 337 | — |
+| 60 | 0.964 | 19939 | 892 | favorite_food, pet |
+| 30 | 0.821 | 18437 | 883 | favorite_drink, favorite_food, pet |
+| 15 | 0.786 | 17332 | 904 | favorite_drink, favorite_food, interests, location, pet, profession |

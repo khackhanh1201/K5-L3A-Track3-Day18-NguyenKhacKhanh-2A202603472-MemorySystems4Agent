@@ -1,0 +1,31 @@
+# Day18 Track3 — Live vs offline (bonus B3)
+provider=gemini, model=gemini-3.5-flash-lite, temperature=0.0; secret không được in ra log
+Prompt tokens processed = ước lượng ceil(len/4) trên đúng nội dung gửi đi (so được với offline); Provider input/output = số token provider báo trong usage_metadata.
+
+## Standard benchmark (10 conversation, 101 lượt, 14 câu recall)
+
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline (offline) | 2351 | 12573 | 0.000 | 1.00 | 0 | 0 |
+| Advanced (offline) | 2342 | 20145 | 1.000 | 5.00 | 337 | 0 |
+| Baseline (live) | 4305 | 28122 | 0.179 | 2.14 | 0 | 0 |
+| Advanced (live) | 5242 | 40176 | 0.964 | 4.95 | 337 | 1 |
+
+| Live agent | Calls | Errors (fallback offline) | Provider input tokens | Provider output tokens | Thời gian (s) | Lỗi cuối |
+|---|---:|---:|---:|---:|---:|---|
+| Baseline | 115 | 2 | 29274 | 2702 | 342.5 | GoogleRateLimitError |
+| Advanced | 115 | 4 | 43994 | 3950 | 366.5 | GoogleRateLimitError |
+
+## Long-Context Stress benchmark (1 conversation, 16 lượt, 3 câu recall)
+
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline (offline) | 2535 | 21520 | 0.000 | 1.00 | 0 | 0 |
+| Advanced (offline) | 2551 | 8501 | 1.000 | 5.00 | 245 | 7 |
+| Baseline (live) | 3602 | 30225 | 0.000 | 1.33 | 0 | 0 |
+| Advanced (live) | 4299 | 12092 | 1.000 | 5.00 | 245 | 28 |
+
+| Live agent | Calls | Errors (fallback offline) | Provider input tokens | Provider output tokens | Thời gian (s) | Lỗi cuối |
+|---|---:|---:|---:|---:|---:|---|
+| Baseline | 19 | 0 | 33058 | 1489 | 57.1 | — |
+| Advanced | 19 | 0 | 13225 | 2102 | 59.6 | — |
